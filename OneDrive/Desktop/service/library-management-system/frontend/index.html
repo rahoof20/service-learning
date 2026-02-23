@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ST.CLARE School Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="loader" class="loader-container hidden">
+        <div class="spinner"></div>
+        <p>Loading Awesome Books...</p>
+    </div>
+
+    <canvas id="gravityCanvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>📚 ST.CLARE School Library Management System</h1>
+            <p class="subtitle">Official Inventory & Student Tracking System</p>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" onclick="showTab('inventoryTab')">📚 Inventory</button>
+            <button class="nav-btn" onclick="showTab('studentsTab')">👨‍🎓 Students</button>
+            <button class="nav-btn" onclick="showTab('issueTab')">📤 Issue Book</button>
+            <button class="nav-btn" onclick="showTab('dashboardTab')">📊 Teacher Dashboard</button>
+        </nav>
+
+        <div id="inventoryTab" class="tab-content active">
+            <div class="main-grid">
+                <section class="card add-book-card">
+                    <h2>➕ Add/Edit Book</h2>
+                    <form id="addBookForm">
+                        <input type="hidden" id="editBookId">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="bookId">Book ID</label>
+                                <input type="number" id="bookId" placeholder="ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Book Title</label>
+                                <input type="text" id="title" placeholder="Title" required>
+                            </div>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="author">Author Name</label>
+                                <input type="text" id="author" placeholder="Author" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="language">Language</label>
+                                <input type="text" id="language" placeholder="English, etc." required>
+                            </div>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" placeholder="Qty" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <input type="text" id="category" placeholder="Category" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="submitBtn" class="btn btn-primary">Add Book</button>
+                            <button type="button" id="cancelBtn" class="btn btn-outline hidden">Cancel Edit</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card search-book-card">
+                    <h2>🔍 Search Book</h2>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Search by title, author, or category...">
+                        <button id="searchBtn" class="btn btn-secondary">Search</button>
+                    </div>
+                </section>
+
+                <section class="card book-list-card">
+                    <h2>📚 Book List</h2>
+                    <div class="table-container">
+                        <table id="bookTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Language</th>
+                                    <th>Qty</th>
+                                    <th>Category</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookListBody">
+                                <!-- Books will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container">
+                        <button id="prevBtn" class="btn btn-outline btn-sm">Previous</button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button id="nextBtn" class="btn btn-outline btn-sm">Next</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="studentsTab" class="tab-content">
+            <div class="main-grid">
+                <section class="card">
+                    <h2>👨‍🎓 Manage Students</h2>
+                    <form id="addStudentForm">
+                        <input type="hidden" id="editStudentId">
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentSchool">School Name</label>
+                            <input type="text" id="studentSchool" placeholder="School Name" value="ST.CLARE" required>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="studentClass">Class</label>
+                                <input type="text" id="studentClass" placeholder="e.g. 10th A" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="studentRoll">Roll No</label>
+                                <input type="text" id="studentRoll" placeholder="Roll Number" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="studentSubmitBtn" class="btn btn-primary">Add Student</button>
+                            <button type="button" id="cancelStudentEdit" class="btn btn-outline hidden">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="card">
+                    <h2>📋 Student List</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Roll No</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentListBody">
+                                <!-- Students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="issueTab" class="tab-content">
+            <section class="card issue-book-card max-w-600">
+                <h2>📤 Issue a Book</h2>
+                <form id="issueBookForm">
+                    <div class="form-group">
+                        <label for="searchStudentIssue">Search & Select Student</label>
+                        <input type="text" id="searchStudentIssue" placeholder="Type student name or roll no..."
+                            class="mb-10">
+                        <select id="selectStudent" required size="5">
+                            <option value="">-- Choose Student --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="searchBookIssue">Search & Select Book</label>
+                        <input type="text" id="searchBookIssue" placeholder="Type book title or author..."
+                            class="mb-10">
+                        <select id="selectBook" required size="5">
+                            <option value="">-- Choose Book --</option>
+                        </select>
+                    </div>
+                    <div class="form-actions mt-20">
+                        <button type="submit" class="btn btn-primary w-full">Issue Book</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <div id="dashboardTab" class="tab-content">
+            <section class="card">
+                <h2>📊 Teacher Dashboard - Issued Books</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Class</th>
+                                <th>Book Name</th>
+                                <th>Issue Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="issueListBody">
+                            <!-- Issue records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="alertPopup" class="popup hidden">
+        <div class="popup-content">
+            <p id="alertMessage"></p>
+            <button id="closePopup" class="btn btn-secondary">OK</button>
+        </div>
+    </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
