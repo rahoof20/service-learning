@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 
 // Middleware
 app.use(cors());
@@ -21,7 +21,7 @@ app.use(compression());
 app.use(express.json());
 
 // Database Connection
-const MONGODB_URI = 'mongodb://127.0.0.1:27017/libraryDB';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/libraryDB';
 
 mongoose.connect(MONGODB_URI)
     .then(() => {
